@@ -315,12 +315,15 @@ export function Settings() {
                 type="color"
                 defaultValue={accent}
                 key={accent.toUpperCase() === DEFAULT_ACCENT ? 'default' : 'custom'}
-                onInput={(e) => {
+                onChange={(e) => {
                   const val = e.target.value;
-                  if (window.__mtColorRaf) cancelAnimationFrame(window.__mtColorRaf);
-                  window.__mtColorRaf = requestAnimationFrame(() => setAccent(val, true));
+                  if (window.__mtColorTimer) clearTimeout(window.__mtColorTimer);
+                  window.__mtColorTimer = setTimeout(() => setAccent(val, false), 220);
                 }}
-                onChange={(e) => setAccent(e.target.value, false)}
+                onBlur={(e) => {
+                  if (window.__mtColorTimer) clearTimeout(window.__mtColorTimer);
+                  setAccent(e.target.value, false);
+                }}
                 className="w-4 h-4 rounded-full border-0 bg-transparent cursor-pointer p-0"
                 aria-label="Escolher cor personalizada"
               />
