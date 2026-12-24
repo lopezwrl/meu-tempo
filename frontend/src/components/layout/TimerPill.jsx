@@ -143,7 +143,7 @@ export function TimerPill() {
             }}
             title="Sons de Foco"
             aria-label="Sons de Foco"
-            className="hidden sm:inline-flex p-1 rounded-full text-text-3 hover:text-primary hover:bg-primary-soft transition-colors shrink-0"
+            className="inline-flex p-1 rounded-full text-text-3 hover:text-primary hover:bg-primary-soft transition-colors shrink-0"
           >
             <Headphones className="w-3.5 h-3.5" />
           </button>

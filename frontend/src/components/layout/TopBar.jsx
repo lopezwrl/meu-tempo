@@ -52,8 +52,9 @@ export function TopBar({ onOpenCommandPalette }) {
                 new CustomEvent('mt-open-sanctuary', { detail: 'sound' })
               )
             }
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-primary-border/60 text-text-2 hover:text-primary hover:border-primary text-xs font-semibold transition-all shadow-sm"
+            className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-xl bg-surface border border-primary-border/60 text-text-2 hover:text-primary hover:border-primary text-xs font-semibold transition-all shadow-sm"
             title="Santuário de Foco & Sons Offline"
+            aria-label="Santuário de Foco"
           >
             <Headphones className="w-3.5 h-3.5 text-primary" />
             <span className="hidden md:inline">Santuário</span>
@@ -67,8 +68,9 @@ export function TopBar({ onOpenCommandPalette }) {
                 new CustomEvent('mt-open-sanctuary', { detail: 'breath' })
               )
             }
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-primary-border/60 text-text-2 hover:text-primary hover:border-primary text-xs font-semibold transition-all shadow-sm"
+            className="flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-xl bg-surface border border-primary-border/60 text-text-2 hover:text-primary hover:border-primary text-xs font-semibold transition-all shadow-sm"
             title="Respiração Guiada 4-4-4-4"
+            aria-label="Respiração Guiada"
           >
             <Wind className="w-3.5 h-3.5 text-primary" />
             <span className="hidden md:inline">Respirar</span>
@@ -78,8 +80,9 @@ export function TopBar({ onOpenCommandPalette }) {
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface border border-primary-border/60 text-text-3 hover:text-text hover:border-primary text-xs font-medium transition-all shadow-sm"
+            className="flex items-center gap-2 p-2 sm:px-3 sm:py-1.5 rounded-xl bg-surface border border-primary-border/60 text-text-3 hover:text-text hover:border-primary text-xs font-medium transition-all shadow-sm"
             title="Buscar (Ctrl+K)"
+            aria-label="Buscar"
           >
             <Search className="w-3.5 h-3.5 text-primary" />
             <span className="hidden sm:inline">Buscar</span>
