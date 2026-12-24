@@ -313,8 +313,14 @@ export function Settings() {
             >
               <input
                 type="color"
-                value={accent}
-                onChange={(e) => setAccent(e.target.value)}
+                defaultValue={accent}
+                key={accent.toUpperCase() === DEFAULT_ACCENT ? 'default' : 'custom'}
+                onInput={(e) => {
+                  const val = e.target.value;
+                  if (window.__mtColorRaf) cancelAnimationFrame(window.__mtColorRaf);
+                  window.__mtColorRaf = requestAnimationFrame(() => setAccent(val, true));
+                }}
+                onChange={(e) => setAccent(e.target.value, false)}
                 className="w-4 h-4 rounded-full border-0 bg-transparent cursor-pointer p-0"
                 aria-label="Escolher cor personalizada"
               />

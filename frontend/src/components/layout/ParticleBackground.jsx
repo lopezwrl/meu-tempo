@@ -5,6 +5,11 @@ export const ParticleBackground = React.memo(function ParticleBackground() {
   const canvasRef = useRef(null);
   const actualTheme = useThemeStore((s) => s.actualTheme);
   const accent = useThemeStore((s) => s.accent);
+  const colorsRef = useRef(getAccentParticles(accent, actualTheme === 'dark'));
+
+  useEffect(() => {
+    colorsRef.current = getAccentParticles(accent, actualTheme === 'dark');
+  }, [accent, actualTheme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -18,7 +23,6 @@ export const ParticleBackground = React.memo(function ParticleBackground() {
 
     const isMobile = width < 768 || 'ontouchstart' in window;
     const isDark = actualTheme === 'dark';
-    const colors = getAccentParticles(accent, isDark);
 
     // Particle count: halved on mobile, scarcer in dark mode
     let count = isMobile ? (isDark ? 16 : 22) : (isDark ? 32 : 48);
@@ -39,7 +43,7 @@ export const ParticleBackground = React.memo(function ParticleBackground() {
         this.x = Math.random() * width;
         this.y = initial ? Math.random() * height : height + 10;
         this.size = Math.random() * 5 + 3; // 3 to 8px
-        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.colorIndex = Math.floor(Math.random() * colorsRef.current.length);
 
         // Opacity: 10-25% in light, 8-15% in dark
         this.baseAlpha = isDark
@@ -87,7 +91,7 @@ export const ParticleBackground = React.memo(function ParticleBackground() {
       draw() {
         ctx.save();
         ctx.globalAlpha = this.alpha;
-        ctx.fillStyle = this.color;
+        ctx.fillStyle = colorsRef.current[this.colorIndex % colorsRef.current.length];
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2);
         ctx.fill();
@@ -139,7 +143,7 @@ export const ParticleBackground = React.memo(function ParticleBackground() {
         document.removeEventListener('mouseleave', handleMouseLeave);
       }
     };
-  }, [actualTheme, accent]);
+  }, [actualTheme]);
 
   return (
     <canvas

@@ -109,6 +109,15 @@ function updateDynamicFavicon(primaryHex, pastelHex) {
   }
 }
 
+let _faviconTimer = null;
+function scheduleFaviconAndStorage(primaryHex, pastelHex, normalizedHex) {
+  if (_faviconTimer) clearTimeout(_faviconTimer);
+  _faviconTimer = setTimeout(() => {
+    localStorage.setItem('meutempo-accent', normalizedHex);
+    updateDynamicFavicon(primaryHex, pastelHex);
+  }, 150);
+}
+
 function getInitialTheme() {
   const saved = localStorage.getItem('meutempo-theme');
   if (saved && ['light', 'dark', 'auto'].includes(saved)) {
@@ -134,7 +143,7 @@ function resolveActualTheme(preference) {
   return 'light';
 }
 
-function applyThemeToDom(actualTheme, accentHex) {
+function applyThemeToDom(actualTheme, accentHex, immediateExtras = true) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   const isDark = actualTheme === 'dark';
@@ -174,7 +183,11 @@ function applyThemeToDom(actualTheme, accentHex) {
       '--color-text-3': hslToHex(h, txtSat, 52),
       '--color-accent-pastel': pastel,
     };
-    updateDynamicFavicon(primary, hslToHex(h, isNeutral ? 10 : clamp(s, 45, 75), 88));
+    if (immediateExtras) {
+      updateDynamicFavicon(primary, hslToHex(h, isNeutral ? 10 : clamp(s, 45, 75), 88));
+    } else {
+      scheduleFaviconAndStorage(primary, hslToHex(h, isNeutral ? 10 : clamp(s, 45, 75), 88), safeHex.toUpperCase());
+    }
   } else {
     const pSat = isNeutral ? 8 : clamp(s, 48, 86);
     const pLight = isNeutral ? 28 : clamp(l, 38, 52);
@@ -197,7 +210,11 @@ function applyThemeToDom(actualTheme, accentHex) {
       '--color-text-3': hslToHex(h, txtSat, 46),
       '--color-accent-pastel': pastel,
     };
-    updateDynamicFavicon(primary, pastel);
+    if (immediateExtras) {
+      updateDynamicFavicon(primary, pastel);
+    } else {
+      scheduleFaviconAndStorage(primary, pastel, safeHex.toUpperCase());
+    }
   }
 
   Object.entries(vars).forEach(([key, val]) => {
@@ -233,10 +250,13 @@ export const useThemeStore = create((set, get) => {
       applyThemeToDom(actual, get().accent);
       set({ theme: newTheme, actualTheme: actual });
     },
-    setAccent: (newHex) => {
+    setAccent: (newHex, live = false) => {
       const normalized = isValidHex(newHex) ? newHex.toUpperCase() : DEFAULT_ACCENT;
-      localStorage.setItem('meutempo-accent', normalized);
-      applyThemeToDom(get().actualTheme, normalized);
+      if (normalized === get().accent) return;
+      if (!live) {
+        localStorage.setItem('meutempo-accent', normalized);
+      }
+      applyThemeToDom(get().actualTheme, normalized, !live);
       set({ accent: normalized });
     },
     resetAccent: () => {
