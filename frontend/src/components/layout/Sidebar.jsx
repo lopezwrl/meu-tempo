@@ -19,17 +19,17 @@ export function Sidebar() {
       {/* Brand Header */}
       <div className="flex items-center justify-between px-5 h-20 border-b border-primary-border/40">
         <div className="flex items-center gap-3 overflow-hidden">
-          <div className="w-10 h-10 shrink-0 drop-shadow-sm rounded-2xl overflow-hidden shadow-[0_4px_12px_rgba(214,59,106,0.18)]">
+          <div className="w-10 h-10 shrink-0 drop-shadow-sm rounded-2xl overflow-hidden shadow-sm border border-primary-border/60">
             <svg viewBox="0 0 512 512" className="w-full h-full">
-              <rect width="512" height="512" rx="128" fill="#F9C6D0" />
-              <rect x="128" y="144" width="64" height="64" rx="16" fill="#D63B6A" />
-              <rect x="224" y="160" width="176" height="32" rx="16" fill="#D63B6A" opacity="0.5" />
+              <rect width="512" height="512" rx="128" fill="var(--color-accent-pastel)" />
+              <rect x="128" y="144" width="64" height="64" rx="16" fill="var(--color-primary)" />
+              <rect x="224" y="160" width="176" height="32" rx="16" fill="var(--color-primary)" opacity="0.5" />
               <polyline points="136,176 152,200 192,160" fill="none" stroke="white" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-              <rect x="128" y="240" width="64" height="64" rx="16" fill="#D63B6A" />
-              <rect x="224" y="256" width="136" height="32" rx="16" fill="#D63B6A" opacity="0.5" />
+              <rect x="128" y="240" width="64" height="64" rx="16" fill="var(--color-primary)" />
+              <rect x="224" y="256" width="136" height="32" rx="16" fill="var(--color-primary)" opacity="0.5" />
               <polyline points="136,272 152,296 192,256" fill="none" stroke="white" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-              <rect x="128" y="336" width="64" height="64" rx="16" fill="#F0A0B5" opacity="0.7" />
-              <rect x="224" y="352" width="104" height="32" rx="16" fill="#D63B6A" opacity="0.3" />
+              <rect x="128" y="336" width="64" height="64" rx="16" fill="var(--color-primary)" opacity="0.55" />
+              <rect x="224" y="352" width="104" height="32" rx="16" fill="var(--color-primary)" opacity="0.3" />
             </svg>
           </div>
           {!collapsed && (
@@ -71,7 +71,7 @@ export function Sidebar() {
               title={collapsed ? item.label : undefined}
               className={`relative flex items-center gap-3.5 px-3.5 py-3 rounded-2xl text-sm font-semibold transition-all duration-200 outline-none ${
                 isActive
-                  ? 'text-primary bg-primary-soft border border-primary/20 shadow-sm shadow-pink-500/5'
+                  ? 'text-primary bg-primary-soft border border-primary/20 shadow-sm'
                   : 'text-text-2 hover:text-text hover:bg-surface-2'
               } ${collapsed ? 'justify-center' : ''}`}
             >
@@ -101,7 +101,7 @@ export function Sidebar() {
           {actualTheme === 'dark' ? (
             <Sun className="w-4 h-4 text-amber-400 shrink-0" />
           ) : (
-            <Moon className="w-4 h-4 text-pink-500 shrink-0" />
+            <Moon className="w-4 h-4 text-primary shrink-0" />
           )}
           {!collapsed && (
             <span>{actualTheme === 'dark' ? 'Modo Claro' : 'Modo Escuro'}</span>

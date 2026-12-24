@@ -1,11 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { useThemeStore } from '../../stores/themeStore';
-
-const COLORS = ['#D63B6A', '#F07297', '#F9C6D0', '#F0A0B5', '#e879a9'];
+import { useThemeStore, getAccentParticles } from '../../stores/themeStore';
 
 export const ParticleBackground = React.memo(function ParticleBackground() {
   const canvasRef = useRef(null);
   const actualTheme = useThemeStore((s) => s.actualTheme);
+  const accent = useThemeStore((s) => s.accent);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -19,6 +18,7 @@ export const ParticleBackground = React.memo(function ParticleBackground() {
 
     const isMobile = width < 768 || 'ontouchstart' in window;
     const isDark = actualTheme === 'dark';
+    const colors = getAccentParticles(accent, isDark);
 
     // Particle count: halved on mobile, scarcer in dark mode
     let count = isMobile ? (isDark ? 16 : 22) : (isDark ? 32 : 48);
@@ -39,7 +39,7 @@ export const ParticleBackground = React.memo(function ParticleBackground() {
         this.x = Math.random() * width;
         this.y = initial ? Math.random() * height : height + 10;
         this.size = Math.random() * 5 + 3; // 3 to 8px
-        this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
 
         // Opacity: 10-25% in light, 8-15% in dark
         this.baseAlpha = isDark
@@ -139,7 +139,7 @@ export const ParticleBackground = React.memo(function ParticleBackground() {
         document.removeEventListener('mouseleave', handleMouseLeave);
       }
     };
-  }, [actualTheme]);
+  }, [actualTheme, accent]);
 
   return (
     <canvas

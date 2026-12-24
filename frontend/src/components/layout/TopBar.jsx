@@ -98,7 +98,7 @@ export function TopBar({ onOpenCommandPalette }) {
             {actualTheme === 'dark' ? (
               <Sun className="w-4 h-4 text-amber-400" />
             ) : (
-              <Moon className="w-4 h-4 text-pink-500" />
+              <Moon className="w-4 h-4 text-primary" />
             )}
           </button>
         </div>

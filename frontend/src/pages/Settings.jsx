@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, queryKeys } from '../services/api';
-import { useThemeStore } from '../stores/themeStore';
+import { useThemeStore, ACCENT_PRESETS, DEFAULT_ACCENT } from '../stores/themeStore';
 import { useUserStore } from '../stores/userStore';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
@@ -19,6 +19,9 @@ import {
   User,
   Play,
   Tag,
+  Palette,
+  Check,
+  RotateCcw,
 } from 'lucide-react';
 
 const WEEKDAYS = [
@@ -33,7 +36,7 @@ const WEEKDAYS = [
 
 export function Settings() {
   const queryClient = useQueryClient();
-  const { theme, setTheme } = useThemeStore();
+  const { theme, setTheme, accent, setAccent, resetAccent } = useThemeStore();
   const { user, setUser } = useUserStore();
   const { addToast } = useToast();
 
@@ -209,14 +212,14 @@ export function Settings() {
             onClick={() => setTheme('light')}
             className={`flex items-center gap-3 p-3.5 rounded-2xl border text-xs font-semibold transition-all ${
               theme === 'light'
-                ? 'bg-primary-soft border-primary text-primary shadow-sm shadow-pink-500/10'
+                ? 'bg-primary-soft border-primary text-primary shadow-sm'
                 : 'bg-surface-2 border-primary-border/40 text-text-2 hover:border-primary/40'
             }`}
           >
-            <Sun className="w-5 h-5 text-pink-500" />
+            <Sun className="w-5 h-5 text-primary" />
             <div className="text-left">
               <p>Modo Claro</p>
-              <span className="text-[10px] text-text-3 font-normal">Fundo rosa bebê suave</span>
+              <span className="text-[10px] text-text-3 font-normal">Superfícies claras na sua cor</span>
             </div>
           </button>
 
@@ -225,14 +228,14 @@ export function Settings() {
             onClick={() => setTheme('dark')}
             className={`flex items-center gap-3 p-3.5 rounded-2xl border text-xs font-semibold transition-all ${
               theme === 'dark'
-                ? 'bg-primary-soft border-primary text-primary shadow-sm shadow-pink-500/10'
+                ? 'bg-primary-soft border-primary text-primary shadow-sm'
                 : 'bg-surface-2 border-primary-border/40 text-text-2 hover:border-primary/40'
             }`}
           >
-            <Moon className="w-5 h-5 text-pink-400" />
+            <Moon className="w-5 h-5 text-primary" />
             <div className="text-left">
               <p>Modo Escuro</p>
-              <span className="text-[10px] text-text-3 font-normal">Vinho escuro elegante</span>
+              <span className="text-[10px] text-text-3 font-normal">Superfícies escuras na sua cor</span>
             </div>
           </button>
 
@@ -251,6 +254,73 @@ export function Settings() {
               <span className="text-[10px] text-text-3 font-normal">Adapta-se ao seu SO</span>
             </div>
           </button>
+        </div>
+
+        <div className="pt-3 border-t border-primary-border/40 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h3 className="text-xs font-semibold text-text flex items-center gap-1.5">
+                <Palette className="w-3.5 h-3.5 text-primary" />
+                Cor do Sistema
+              </h3>
+              <p className="text-[11px] text-text-3">
+                Adapta fundos, botões, ícones e animações no modo claro e escuro
+              </p>
+            </div>
+            {accent.toUpperCase() !== DEFAULT_ACCENT && (
+              <button
+                type="button"
+                onClick={resetAccent}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-medium text-text-2 hover:text-primary hover:bg-surface-2 border border-primary-border/40 transition-colors"
+                title="Voltar para a cor padrão"
+              >
+                <RotateCcw className="w-3 h-3" />
+                Padrão
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {ACCENT_PRESETS.map((preset) => {
+              const selected = accent.toUpperCase() === preset.hex.toUpperCase();
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => setAccent(preset.hex)}
+                  aria-label={`Cor ${preset.name}`}
+                  aria-pressed={selected}
+                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl border text-xs font-semibold transition-all ${
+                    selected
+                      ? 'bg-primary-soft border-primary text-primary shadow-sm'
+                      : 'bg-surface-2 border-primary-border/40 text-text-2 hover:border-primary/50'
+                  }`}
+                >
+                  <span
+                    className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 border border-black/10"
+                    style={{ backgroundColor: preset.hex }}
+                  >
+                    {selected && <Check className="w-2.5 h-2.5 text-white stroke-[3]" />}
+                  </span>
+                  <span>{preset.name}</span>
+                </button>
+              );
+            })}
+
+            <label
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl border bg-surface-2 border-primary-border/40 hover:border-primary/50 text-xs font-semibold text-text-2 cursor-pointer transition-all"
+              title="Escolher qualquer cor personalizada"
+            >
+              <input
+                type="color"
+                value={accent}
+                onChange={(e) => setAccent(e.target.value)}
+                className="w-4 h-4 rounded-full border-0 bg-transparent cursor-pointer p-0"
+                aria-label="Escolher cor personalizada"
+              />
+              <span>Personalizada</span>
+            </label>
+          </div>
         </div>
 
         <div className="pt-3 border-t border-primary-border/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

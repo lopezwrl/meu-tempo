@@ -167,7 +167,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
                   className="w-full h-full rounded-[26px] sm:rounded-[30px]"
                 >
                   {/* Squircle Base matching official favicon */}
-                  <rect width="512" height="512" rx="128" fill="#F9C6D0" />
+                  <rect width="512" height="512" rx="128" fill="var(--color-accent-pastel)" />
 
                   {/* Row 1 */}
                   <motion.rect
@@ -176,7 +176,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
                     width="64"
                     height="64"
                     rx="16"
-                    fill="#D63B6A"
+                    fill="var(--color-primary)"
                     initial={{ scale: 0 }}
                     animate={{ scale: showCard ? 1 : 0 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 22 }}
@@ -202,7 +202,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
                     width="176"
                     height="32"
                     rx="16"
-                    fill="#D63B6A"
+                    fill="var(--color-primary)"
                     opacity="0.5"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: stage >= 1 ? 1 : 0 }}
@@ -217,7 +217,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
                     width="64"
                     height="64"
                     rx="16"
-                    fill="#D63B6A"
+                    fill="var(--color-primary)"
                     initial={{ scale: 0 }}
                     animate={{ scale: stage >= 1 ? 1 : 0 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 22, delay: 0.08 }}
@@ -243,7 +243,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
                     width="136"
                     height="32"
                     rx="16"
-                    fill="#D63B6A"
+                    fill="var(--color-primary)"
                     opacity="0.5"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: stage >= 2 ? 1 : 0 }}
@@ -258,11 +258,11 @@ export function SplashScreen({ onComplete, forceShow = false }) {
                     width="64"
                     height="64"
                     rx="16"
-                    fill="#F0A0B5"
+                    fill="var(--color-primary)"
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{
                       scale: stage >= 2 ? 1 : 0,
-                      opacity: stage >= 2 ? 0.7 : 0,
+                      opacity: stage >= 2 ? 0.55 : 0,
                     }}
                     transition={{ type: 'spring', stiffness: 360, damping: 22, delay: 0.1 }}
                     style={{ transformOrigin: '160px 368px' }}
@@ -273,7 +273,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
                     width="104"
                     height="32"
                     rx="16"
-                    fill="#D63B6A"
+                    fill="var(--color-primary)"
                     opacity="0.3"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: stage >= 2 ? 1 : 0 }}
