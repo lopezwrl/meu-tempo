@@ -9,7 +9,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
   // 'check1'  -> Primeiro check animado + som mecânico sutil
   // 'check2'  -> Segundo check + linha pendente + nome Meu Tempo
   // 'curtain' -> Cortina horizontal dividida abre o palco para o app
-  const [phase, setPhase] = useState('clock');
+  const [phase, setPhase] = useState('morph');
   const [isVisible, setIsVisible] = useState(true);
   const [now, setNow] = useState(() => new Date());
   const exitingRef = useRef(false);
@@ -24,7 +24,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
     setTimeout(() => {
       setIsVisible(false);
       onComplete?.();
-    }, 920);
+    }, 1250);
   }, [onComplete]);
 
   useEffect(() => {
@@ -44,31 +44,36 @@ export function SplashScreen({ onComplete, forceShow = false }) {
     }, 1000);
 
     // Choreographed mechanical sequence
+    // Ordem: emblema -> checks -> horário -> escorrer
     const tMorph = setTimeout(() => {
-      setPhase('morph');
       audio.playChime();
-    }, 950);
+    }, 150);
 
     const tCheck1 = setTimeout(() => {
       setPhase('check1');
       audio.playCheckTick(1);
-    }, 1350);
+    }, 550);
 
     const tCheck2 = setTimeout(() => {
       setPhase('check2');
       audio.playCheckTick(1.25);
       audio.playWarmChord();
-    }, 1780);
+    }, 950);
+
+    const tClock = setTimeout(() => {
+      setPhase('clock');
+    }, 1750);
 
     const tCurtain = setTimeout(() => {
       handleExit();
-    }, 2850);
+    }, 3000);
 
     return () => {
       clearInterval(clockTick);
       clearTimeout(tMorph);
       clearTimeout(tCheck1);
       clearTimeout(tCheck2);
+      clearTimeout(tClock);
       clearTimeout(tCurtain);
     };
   }, [forceShow, onComplete, handleExit]);
@@ -81,10 +86,9 @@ export function SplashScreen({ onComplete, forceShow = false }) {
     month: 'short',
   }).format(now);
 
-  const isClock = phase === 'clock';
-  const showCard = phase === 'morph' || phase === 'check1' || phase === 'check2' || phase === 'curtain';
-  const stage =
-    phase === 'check1' ? 1 : phase === 'check2' || phase === 'curtain' ? 2 : 0;
+  const isClock = phase === 'clock' || phase === 'curtain';
+  const showCard = true;
+  const stage = phase === 'check1' ? 1 : phase === 'morph' ? 0 : 2;
   const isCurtain = phase === 'curtain';
 
   if (!isVisible) return null;
@@ -95,55 +99,55 @@ export function SplashScreen({ onComplete, forceShow = false }) {
       className="fixed inset-0 z-[100] select-none overflow-hidden cursor-pointer pointer-events-auto"
       aria-label="Abertura Meu Tempo"
     >
-      {/* Camada de destaque (rastro líquido na cor do tema) */}
+      {/* Fundo do palco: sai de cena depois que a tinta cobre a tela */}
       <motion.div
-        initial={{ y: '0%' }}
-        animate={{ y: isCurtain ? '132%' : '0%' }}
-        transition={{ duration: 0.88, delay: 0.05, ease: [0.64, 0, 0.24, 1] }}
-        className="absolute inset-0 pointer-events-none"
-        style={{ backgroundColor: 'var(--color-primary)', opacity: isCurtain ? 0.22 : 0 }}
+        initial={{ opacity: 1 }}
+        animate={{ opacity: isCurtain ? 0 : 1 }}
+        transition={{ duration: 0.01, delay: isCurtain ? 0.55 : 0 }}
+        className="absolute inset-0 bg-bg pointer-events-none"
+      />
+
+      {/* Tinta na cor do tema escorrendo de cima a baixo e revelando o app */}
+      <motion.div
+        initial={{ y: '-135%' }}
+        animate={{ y: isCurtain ? '135%' : '-135%' }}
+        transition={{ duration: isCurtain ? 1.2 : 0, ease: [0.55, 0.05, 0.35, 1] }}
+        className="absolute inset-0 z-20 pointer-events-none"
+        style={{ backgroundColor: 'var(--color-primary)' }}
       >
+        {/* Gotas na borda de baixo (frente da tinta) */}
         <svg
-          viewBox="0 0 1440 220"
+          viewBox="0 0 1440 320"
           preserveAspectRatio="none"
-          className="absolute -top-[18vh] left-0 w-full h-[20vh] block"
+          className="absolute top-full left-0 w-full h-[34vh] block -mt-px"
           aria-hidden="true"
         >
           <path
             fill="var(--color-primary)"
-            d="M0,220 L0,115 C75,115 95,18 160,18 C225,18 240,145 320,145 C395,145 415,42 490,42 C565,42 585,170 675,170 C755,170 780,10 855,10 C930,10 960,138 1045,138 C1120,138 1145,32 1225,32 C1305,32 1335,152 1440,120 L1440,220 Z"
+            d="M0,0 H1440 V40 C1420,40 1410,120 1395,120 C1380,120 1372,52 1340,52 C1300,52 1292,260 1262,260 C1232,260 1226,70 1190,70 C1150,70 1142,150 1118,150 C1094,150 1086,48 1040,48 C1000,48 990,300 958,300 C926,300 918,80 880,80 C846,80 838,170 812,170 C786,170 778,56 730,56 C690,56 682,230 652,230 C622,230 614,64 576,64 C540,64 532,130 508,130 C484,130 476,50 430,50 C392,50 384,280 352,280 C320,280 312,74 274,74 C240,74 232,160 206,160 C180,160 172,58 126,58 C90,58 82,210 54,210 C26,210 18,44 0,44 Z"
           />
         </svg>
-      </motion.div>
-
-      {/* Cortina principal que escorre derretendo para baixo */}
-      <motion.div
-        initial={{ y: '0%' }}
-        animate={{ y: isCurtain ? '128%' : '0%' }}
-        transition={{ duration: 0.84, ease: [0.64, 0, 0.24, 1] }}
-        className="absolute inset-0 bg-bg pointer-events-none"
-      >
+        {/* Borda de cima ondulada (rastro) */}
         <svg
-          viewBox="0 0 1440 220"
+          viewBox="0 0 1440 120"
           preserveAspectRatio="none"
-          className="absolute -top-[16vh] left-0 w-full h-[18vh] block"
+          className="absolute bottom-full left-0 w-full h-[10vh] block -mb-px"
           aria-hidden="true"
         >
           <path
-            fill="var(--color-bg)"
-            d="M0,220 L0,96 C65,96 85,172 150,172 C215,172 245,26 320,26 C395,26 420,162 495,162 C570,162 595,48 675,48 C755,48 785,182 870,182 C950,182 975,16 1055,16 C1135,16 1165,154 1245,154 C1320,154 1360,64 1440,88 L1440,220 Z"
+            fill="var(--color-primary)"
+            d="M0,120 V70 C120,30 220,100 360,64 C500,28 600,96 740,60 C880,24 980,92 1120,58 C1260,24 1360,80 1440,60 V120 Z"
           />
         </svg>
       </motion.div>
 
-      {/* Center Stage Content (escorre suavemente junto com a cortina) */}
+      {/* Center Stage Content (some quando a tinta passa) */}
       <motion.div
         animate={{
           opacity: isCurtain ? 0 : 1,
-          y: isCurtain ? 36 : 0,
-          scale: isCurtain ? 0.96 : 1,
+          y: isCurtain ? 24 : 0,
         }}
-        transition={{ duration: 0.42, ease: [0.4, 0, 0.2, 1] }}
+        transition={{ duration: 0.3, delay: isCurtain ? 0.3 : 0, ease: [0.4, 0, 0.2, 1] }}
         className="relative z-10 w-full h-full flex flex-col items-center justify-center px-6"
       >
         <AnimatePresence mode="wait">
