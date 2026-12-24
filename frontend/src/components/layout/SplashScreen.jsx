@@ -24,7 +24,7 @@ export function SplashScreen({ onComplete, forceShow = false }) {
     setTimeout(() => {
       setIsVisible(false);
       onComplete?.();
-    }, 620);
+    }, 920);
   }, [onComplete]);
 
   useEffect(() => {
@@ -95,29 +95,55 @@ export function SplashScreen({ onComplete, forceShow = false }) {
       className="fixed inset-0 z-[100] select-none overflow-hidden cursor-pointer pointer-events-auto"
       aria-label="Abertura Meu Tempo"
     >
-      {/* Split Curtain Top Blade */}
+      {/* Camada de destaque (rastro líquido na cor do tema) */}
       <motion.div
         initial={{ y: '0%' }}
-        animate={{ y: isCurtain ? '-100%' : '0%' }}
-        transition={{ duration: 0.62, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute inset-x-0 top-0 h-1/2 bg-bg border-b border-primary-border/30"
-      />
+        animate={{ y: isCurtain ? '132%' : '0%' }}
+        transition={{ duration: 0.88, delay: 0.05, ease: [0.64, 0, 0.24, 1] }}
+        className="absolute inset-0 pointer-events-none"
+        style={{ backgroundColor: 'var(--color-primary)', opacity: isCurtain ? 0.22 : 0 }}
+      >
+        <svg
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+          className="absolute -top-[18vh] left-0 w-full h-[20vh] block"
+          aria-hidden="true"
+        >
+          <path
+            fill="var(--color-primary)"
+            d="M0,220 L0,115 C75,115 95,18 160,18 C225,18 240,145 320,145 C395,145 415,42 490,42 C565,42 585,170 675,170 C755,170 780,10 855,10 C930,10 960,138 1045,138 C1120,138 1145,32 1225,32 C1305,32 1335,152 1440,120 L1440,220 Z"
+          />
+        </svg>
+      </motion.div>
 
-      {/* Split Curtain Bottom Blade */}
+      {/* Cortina principal que escorre derretendo para baixo */}
       <motion.div
         initial={{ y: '0%' }}
-        animate={{ y: isCurtain ? '100%' : '0%' }}
-        transition={{ duration: 0.62, ease: [0.76, 0, 0.24, 1] }}
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-bg border-t border-primary-border/30"
-      />
+        animate={{ y: isCurtain ? '128%' : '0%' }}
+        transition={{ duration: 0.84, ease: [0.64, 0, 0.24, 1] }}
+        className="absolute inset-0 bg-bg pointer-events-none"
+      >
+        <svg
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+          className="absolute -top-[16vh] left-0 w-full h-[18vh] block"
+          aria-hidden="true"
+        >
+          <path
+            fill="var(--color-bg)"
+            d="M0,220 L0,96 C65,96 85,172 150,172 C215,172 245,26 320,26 C395,26 420,162 495,162 C570,162 595,48 675,48 C755,48 785,182 870,182 C950,182 975,16 1055,16 C1135,16 1165,154 1245,154 C1320,154 1360,64 1440,88 L1440,220 Z"
+          />
+        </svg>
+      </motion.div>
 
-      {/* Center Stage Content (fades swiftly as curtain opens) */}
+      {/* Center Stage Content (escorre suavemente junto com a cortina) */}
       <motion.div
         animate={{
           opacity: isCurtain ? 0 : 1,
-          scale: isCurtain ? 0.94 : 1,
+          y: isCurtain ? 36 : 0,
+          scale: isCurtain ? 0.96 : 1,
         }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
+        transition={{ duration: 0.42, ease: [0.4, 0, 0.2, 1] }}
         className="relative z-10 w-full h-full flex flex-col items-center justify-center px-6"
       >
         <AnimatePresence mode="wait">
